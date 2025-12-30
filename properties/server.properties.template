@@ -1,0 +1,95 @@
+# Configuración de Minecraft Server Properties
+# Este archivo contiene la configuración principal del servidor
+
+# ==========================================
+# CONFIGURACIÓN DE RED Y PUERTO
+# ==========================================
+server-port=25565
+server-ip=0.0.0.0
+online-mode=true
+prevent-proxy-connections=false
+network-compression-threshold=256
+
+# ==========================================
+# CONFIGURACIÓN DE JUGADORES
+# ==========================================
+max-players=20
+player-idle-timeout=0
+allow-flight=false
+pvp=true
+difficulty=2
+gamemode=survival
+force-gamemode=false
+default-game-mode=survival
+
+# ==========================================
+# CONFIGURACIÓN DEL MUNDO
+# ==========================================
+level-name=world
+level-seed=
+level-type=minecraft:normal
+generate-structures=true
+allow-nether=true
+max-build-height=319
+spawn-protection=0
+
+# ==========================================
+# CONFIGURACIÓN DE PERFORMANCE
+# ==========================================
+view-distance=10
+simulation-distance=12
+entity-broadcast-range-percentage=100
+max-tick-time=60000
+max-chained-neighbor-updates=1000000
+use-native-transport=true
+
+# ==========================================
+# CONFIGURACIÓN DE COMANDOS
+# ==========================================
+enable-command-block=false
+op-permission-level=4
+function-permission-level=2
+
+# ==========================================
+# CONFIGURACIÓN DE SEGURIDAD
+# ==========================================
+white-list=false
+enforce-whitelist=false
+enforce-secure-profile=true
+enable-query=false
+enable-jmx-monitoring=false
+
+# ==========================================
+# MENSAJES Y BROADCAST
+# ==========================================
+motd=\u00a76\u00a7lServidor Minecraft con Mods\u00a7r \u00a72Forge 1.20.1
+broadcast-console-to-ops=true
+broadcast-rcon-to-ops=true
+
+# ==========================================
+# RCON (Administración Remota)
+# ==========================================
+enable-rcon=false
+rcon.port=25575
+rcon.password=
+
+# ==========================================
+# PAQUETES DE RECURSOS
+# ==========================================
+require-resource-pack=false
+resource-pack=
+resource-pack-sha1=
+resource-pack-prompt=
+
+# ==========================================
+# OTRAS OPCIONES
+# ==========================================
+hide-online-players=false
+log-ips=true
+spawn-animals=true
+spawn-monsters=true
+spawn-npcs=true
+hardcore=false
+sync-chunk-writes=true
+text-filtering-config=
+region-file-compression=deflate

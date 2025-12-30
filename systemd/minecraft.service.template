@@ -1,0 +1,46 @@
+[Unit]
+Description=Minecraft Server with Forge Mods
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=minecraft
+Group=minecraft
+
+# Directorio de trabajo
+WorkingDirectory=/opt/minecraft
+
+# Comando para iniciar
+ExecStart=/bin/bash /opt/minecraft/run.sh
+
+# Reiniciar si se detiene inesperadamente
+Restart=on-failure
+RestartSec=30
+StartLimitInterval=600
+StartLimitBurst=3
+
+# Manejo de señales
+KillMode=process
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# Límites de recursos
+LimitNOFILE=65536
+LimitNPROC=65536
+
+# Logs
+StandardOutput=append:/opt/minecraft/logs/service.log
+StandardError=append:/opt/minecraft/logs/service-error.log
+
+# Variables de entorno
+Environment="JAVA_OPTS=-Xmx6G -Xms4G"
+
+# Capacidades
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_NET_RAW CAP_SYS_CHROOT
+PrivateDevices=no
+ProtectSystem=no
+ProtectHome=no
+
+[Install]
+WantedBy=multi-user.target

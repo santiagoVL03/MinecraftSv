@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  minecraft:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: minecraft-server
+    image: minecraft-forge:1.20.1
+    
+    # Puertos
+    ports:
+      - "25565:25565"  # Minecraft Java
+      - "25575:25575"  # RCON (si está habilitado)
+    
+    # Volúmenes
+    volumes:
+      - ./world:/minecraft/world
+      - ./mods:/minecraft/mods
+      - ./config:/minecraft/config
+      - ./logs:/minecraft/logs
+    
+    # Variables de entorno
+    environment:
+      - JAVA_OPTS=-Xmx6G -Xms4G
+      - TZ=UTC
+    
+    # Configuración de recursos
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 8G
+        reservations:
+          cpus: '1'
+          memory: 4G
+    
+    # Política de reinicio
+    restart_policy:
+      condition: on-failure
+      delay: 5s
+      max_attempts: 3
+      window: 60s
+    
+    # Logs
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Señales de parada elegante
+    stop_signal: SIGTERM
+    stop_grace_period: 30s
